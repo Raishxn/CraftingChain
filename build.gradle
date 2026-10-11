@@ -1,0 +1,53 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.141'
+}
+version = mod_version
+group = 'com.raishxn.craftingchain'
+base { archivesName = 'craftingchain' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+legacyForge {
+    version = '1.20.1-47.4.20'
+    mods { craftingchain { sourceSet sourceSets.main } }
+    runs {
+        client { client() }
+        server { server() }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-gametest')
+            systemProperty('forge.enabledGameTestNamespaces', 'craftingchain')
+        }
+    }
+}
+repositories {
+    mavenCentral()
+    mavenLocal()
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei' }
+    }
+    maven {
+        name = 'TerraformersMC'
+        url = 'https://maven.terraformersmc.com/'
+        content { includeGroup 'dev.emi' }
+    }
+}
+dependencies {
+    // Both viewers are optional: the crafting runs on the server, the viewer only picks what to craft.
+    modCompileOnly("mezz.jei:jei-1.20.1-forge-api:${jei_version}")
+    modCompileOnly("mezz.jei:jei-1.20.1-common-api:${jei_version}")
+    modCompileOnly("dev.emi:emi-forge:${emi_version}+1.20.1")
+    modRuntimeOnly("dev.emi:emi-forge:${emi_version}+1.20.1")
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+tasks.named('processResources') {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand version: project.version }
+}
+jar {
+    from(project.files('LICENSE', 'COPYING', 'THIRD_PARTY_NOTICES.md')) { into 'META-INF' }
+}

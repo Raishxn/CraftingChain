@@ -1,0 +1,10 @@
+{
+  "key.categories.craftingchain": "Crafting Chain",
+  "key.craftingchain.craft": "Craft with the whole chain",
+  "craftingchain.message.crafted": "Crafted %s× %s (%s crafting steps).",
+  "craftingchain.message.cannot_craft": "Can't craft %s.",
+  "craftingchain.message.missing": "Missing: %s.",
+  "craftingchain.message.too_long": "The chain is deeper than %s levels.",
+  "craftingchain.message.enchanted": "Enchanted items are never used.",
+  "craftingchain.message.no_recipe": "Nothing to craft: point at an item or a favorite crafting recipe."
+}

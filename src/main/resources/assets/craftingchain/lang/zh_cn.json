@@ -1,0 +1,10 @@
+{
+  "key.categories.craftingchain": "合成链",
+  "key.craftingchain.craft": "按合成链合成",
+  "craftingchain.message.crafted": "已合成 %s× %s（共 %s 步合成）。",
+  "craftingchain.message.cannot_craft": "无法合成 %s。",
+  "craftingchain.message.missing": "缺少：%s。",
+  "craftingchain.message.too_long": "合成链超过 %s 层。",
+  "craftingchain.message.enchanted": "附魔物品不会被使用。",
+  "craftingchain.message.no_recipe": "没有可合成的内容：请指向物品或收藏的合成配方。"
+}

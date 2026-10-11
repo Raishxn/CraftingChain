@@ -1,0 +1,10 @@
+build/
+.gradle/
+run/
+*.iml
+.idea/
+
+__pycache__/
+*.pyc
+run-gametest/
+run-migtest/

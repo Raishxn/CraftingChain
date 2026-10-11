@@ -1,0 +1,10 @@
+{
+  "key.categories.craftingchain": "Crafting Chain",
+  "key.craftingchain.craft": "Fabricar com a cadeia inteira",
+  "craftingchain.message.crafted": "Fabricado: %s× %s (%s etapas de crafting).",
+  "craftingchain.message.cannot_craft": "Não dá para fabricar %s.",
+  "craftingchain.message.missing": "Falta: %s.",
+  "craftingchain.message.too_long": "A cadeia tem mais de %s níveis.",
+  "craftingchain.message.enchanted": "Itens encantados nunca são usados.",
+  "craftingchain.message.no_recipe": "Nada para fabricar: aponte para um item ou uma receita de crafting favoritada."
+}
