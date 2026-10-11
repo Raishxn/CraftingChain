@@ -50,6 +50,12 @@ public final class ChainCrafter {
 
     public static final int MAX_DEPTH = 8;
     public static final int MAX_NODES = 20_000;
+    /** Attempts one missing ingredient may use, so one bad branch (crafting a tool) can't starve the others. */
+    public static final int BRANCH_NODES = 2_000;
+
+    /** With a {@code config/craftingchain_trace} file, every recipe attempt is logged (for debugging packs). */
+    private static final boolean TRACE = java.nio.file.Files.exists(
+            net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("craftingchain_trace"));
 
     /** Last result text, for tests and logs. */
     public static volatile String lastResult = "";
@@ -120,6 +126,7 @@ public final class ChainCrafter {
                         .withStyle(ChatFormatting.GRAY));
             }
             lastResult = message.getString();
+            CraftingChain.LOGGER.info("{} (attempts {}, deepest limit hit {})", lastResult, plan.nodes, plan.tooDeep);
             send(player, message);
             return;
         }
@@ -238,30 +245,37 @@ public final class ChainCrafter {
             }
             if (report) {
                 // An option nobody crafts (a log, an ore) is what the player is missing: don't craft another option.
-                boolean baseOption = java.util.Arrays.stream(ingredient.getItems())
-                        .anyMatch(o -> !recipesByResult.containsKey(o.getItem()));
+                ItemStack[] all = ingredient.getItems();
+                boolean baseOption = all.length > 0 && !recipesByResult.containsKey(all[0].getItem());
                 candidates = baseOption ? List.of() :
                         candidates.stream().filter(r -> !circular(r)).limit(1).toList();
             }
+            int branchStart = nodes;
             for (CraftingRecipe recipe : candidates) {
-                if (++nodes > MAX_NODES) break;
+                if (++nodes > MAX_NODES || nodes - branchStart > BRANCH_NODES) break;
                 Pool snapshot = pool.copy();
                 int stepsBefore = steps;
                 Map<Item, Integer> missingBefore = new LinkedHashMap<>(missing);
                 path.push(recipe.getResultItem(level.registryAccess()).getItem());
                 boolean ok = craftOnce(recipe, path);
+                if (TRACE) {
+                    CraftingChain.LOGGER.info("{}{} {} (nodes {})", "  ".repeat(path.size()),
+                            ok ? "ok" : "no", recipe.getId(), nodes);
+                }
                 path.pop();
                 if (ok) return true;
                 pool = snapshot;
                 steps = stepsBefore;
-                missing.clear();
-                missing.putAll(missingBefore);
+                // The report pass follows a single recipe and keeps what it found missing even if the recipe
+                // still fails at the end (a virtual tool may not match), so the player learns what to bring.
+                if (!report) {
+                    missing.clear();
+                    missing.putAll(missingBefore);
+                }
             }
             if (!report) return false;
             ItemStack[] options = ingredient.getItems();
-            Item base = java.util.Arrays.stream(options).map(ItemStack::getItem)
-                    .filter(i -> !recipesByResult.containsKey(i)).findFirst()
-                    .orElse(options.length > 0 ? options[0].getItem() : Items.BARRIER);
+            Item base = options.length > 0 ? options[0].getItem() : Items.BARRIER;
             missing.merge(base, 1, Integer::sum);
             pool.made.add(new ItemStack(base));
             return true;
@@ -289,9 +303,23 @@ public final class ChainCrafter {
                 if (!seen.add(option.getItem()) || path.contains(option.getItem())) continue;
                 found.addAll(recipesByResult.getOrDefault(option.getItem(), List.of()));
             }
-            // The player's favorited recipes come first, like the recipes of a GTNH bookmark group.
-            found.sort((a, b) -> Boolean.compare(!favorites.contains(a.getId()), !favorites.contains(b.getId())));
+            // The player's favorited recipes come first, like the recipes of a GTNH bookmark group; then the ones
+            // whose inputs are already at hand (a log before a saw that would have to be crafted).
+            Map<CraftingRecipe, Integer> lacking = new IdentityHashMap<>();
+            for (CraftingRecipe recipe : found) lacking.put(recipe, lacking(recipe));
+            found.sort(java.util.Comparator
+                    .comparing((CraftingRecipe r) -> !favorites.contains(r.getId()))
+                    .thenComparingInt(lacking::get));
             return found;
+        }
+
+        /** How many inputs of {@code recipe} nothing in the pool matches (quantities ignored). */
+        private int lacking(CraftingRecipe recipe) {
+            int count = 0;
+            for (Ingredient ingredient : recipe.getIngredients()) {
+                if (!ingredient.isEmpty() && !pool.has(ingredient)) count++;
+            }
+            return count;
         }
     }
 
@@ -330,6 +358,15 @@ public final class ChainCrafter {
             List<ItemStack> madeCopy = new ArrayList<>(made.size());
             for (ItemStack s : made) if (!s.isEmpty()) madeCopy.add(s.copy());
             return new Pool(entries, counts.clone(), madeCopy);
+        }
+
+        boolean has(Ingredient ingredient) {
+            for (ItemStack stack : made) if (!stack.isEmpty() && ingredient.test(stack)) return true;
+            for (int i = 0; i < counts.length; i++) {
+                ItemStack original = entries.get(i).original;
+                if (counts[i] > 0 && !isProtected(original) && ingredient.test(original)) return true;
+            }
+            return false;
         }
 
         ItemStack take(Ingredient ingredient, Plan plan) {
