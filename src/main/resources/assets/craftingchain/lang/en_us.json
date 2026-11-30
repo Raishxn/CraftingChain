@@ -6,5 +6,15 @@
   "craftingchain.message.missing": "Missing: %s.",
   "craftingchain.message.too_long": "The chain is deeper than %s levels.",
   "craftingchain.message.enchanted": "Enchanted items are never used.",
-  "craftingchain.message.no_recipe": "Nothing to craft: point at an item or a favorite crafting recipe."
+  "craftingchain.message.no_recipe": "Nothing to craft: point at an item or a favorite crafting recipe.",
+  "key.craftingchain.add": "Add to the crafting chain",
+  "key.craftingchain.run": "Craft the crafting chain",
+  "craftingchain.chain.title": "Crafting Chain",
+  "craftingchain.chain.results": "Results:",
+  "craftingchain.chain.missing": "Missing items:",
+  "craftingchain.chain.available": "Everything is at hand",
+  "craftingchain.chain.remainders": "Remainders:",
+  "craftingchain.chain.hint": "Shift+C crafts it all · right click takes an entry out",
+  "craftingchain.message.chain_crafted": "Crafted the chain (%s crafting steps).",
+  "craftingchain.message.chain_missing": "Can't craft the chain. Missing: %s."
 }

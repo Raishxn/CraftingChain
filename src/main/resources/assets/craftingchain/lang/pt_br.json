@@ -6,5 +6,15 @@
   "craftingchain.message.missing": "Falta: %s.",
   "craftingchain.message.too_long": "A cadeia tem mais de %s níveis.",
   "craftingchain.message.enchanted": "Itens encantados nunca são usados.",
-  "craftingchain.message.no_recipe": "Nada para fabricar: aponte para um item ou uma receita de crafting favoritada."
+  "craftingchain.message.no_recipe": "Nada para fabricar: aponte para um item ou uma receita de crafting favoritada.",
+  "key.craftingchain.add": "Adicionar à cadeia de crafting",
+  "key.craftingchain.run": "Craftar a cadeia de crafting",
+  "craftingchain.chain.title": "Cadeia de Crafting",
+  "craftingchain.chain.results": "Resultados:",
+  "craftingchain.chain.missing": "Itens faltando:",
+  "craftingchain.chain.available": "Tudo disponível",
+  "craftingchain.chain.remainders": "Sobras:",
+  "craftingchain.chain.hint": "Shift+C crafta tudo · clique direito tira um item",
+  "craftingchain.message.chain_crafted": "Cadeia craftada (%s etapas de crafting).",
+  "craftingchain.message.chain_missing": "Não dá para craftar a cadeia. Faltando: %s."
 }

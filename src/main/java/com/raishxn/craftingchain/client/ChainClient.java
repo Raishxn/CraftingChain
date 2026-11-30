@@ -36,7 +36,14 @@ public final class ChainClient {
     private ChainClient() {}
 
     public static void init(IEventBus modBus, IEventBus forgeBus) {
-        modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(CRAFT));
+        modBus.addListener((RegisterKeyMappingsEvent e) -> {
+            e.register(CRAFT);
+            e.register(ChainList.ADD);
+            e.register(ChainList.RUN);
+        });
+        forgeBus.addListener(EventPriority.HIGHEST, ChainList::onKey);
+        forgeBus.addListener(ChainOverlay::onRender);
+        forgeBus.addListener(EventPriority.HIGHEST, ChainOverlay::onClick);
         forgeBus.addListener(EventPriority.HIGHEST, ChainClient::onKey);
         forgeBus.addListener(EventPriority.HIGHEST, ChainClient::onClick);
     }
@@ -74,6 +81,10 @@ public final class ChainClient {
     /** Request used by automated tests: craft {@code item} once (no exact recipe). */
     public static void requestItem(Item item) {
         request(new Target(null, item), false);
+    }
+
+    static List<ResourceLocation> preferred() {
+        return preferredRecipes();
     }
 
     private static List<ResourceLocation> preferredRecipes() {

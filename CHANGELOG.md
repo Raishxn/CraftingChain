@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-11-30)
+
+- Crafting chain list, after the "Crafting Chain" bookmark group of GTNH's NEI: **Shift+A** over an item or a
+  recipe adds it; a panel at the top of inventory screens shows the list, and its tooltip lists the results, the
+  missing items and the remainders, worked out on the server without spending anything. **Shift+C** crafts the whole
+  list in order (all or nothing); a right click takes an entry out.
+- A crafted chain is played on the open crafting grid (crafting table or any 3x3 crafting station): each step's
+  items appear in the grid and its result in the result slot. Only drawing: the items are already crafted, so
+  closing the screen loses nothing. Ctrl+D shows its steps the same way.
+- Network protocol 2 (client and server must both have 0.2.0).
+
 ## 0.1.0 (2026-10-11)
 
 First release.

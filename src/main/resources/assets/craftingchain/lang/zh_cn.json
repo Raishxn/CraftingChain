@@ -6,5 +6,15 @@
   "craftingchain.message.missing": "缺少：%s。",
   "craftingchain.message.too_long": "合成链超过 %s 层。",
   "craftingchain.message.enchanted": "附魔物品不会被使用。",
-  "craftingchain.message.no_recipe": "没有可合成的内容：请指向物品或收藏的合成配方。"
+  "craftingchain.message.no_recipe": "没有可合成的内容：请指向物品或收藏的合成配方。",
+  "key.craftingchain.add": "加入合成链",
+  "key.craftingchain.run": "合成整条合成链",
+  "craftingchain.chain.title": "合成链",
+  "craftingchain.chain.results": "产物：",
+  "craftingchain.chain.missing": "缺少物品：",
+  "craftingchain.chain.available": "材料齐全",
+  "craftingchain.chain.remainders": "剩余物：",
+  "craftingchain.chain.hint": "Shift+C 全部合成 · 右键移除条目",
+  "craftingchain.message.chain_crafted": "已合成整条链（%s 步合成）。",
+  "craftingchain.message.chain_missing": "无法合成该链。缺少：%s。"
 }

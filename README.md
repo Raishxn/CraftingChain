@@ -11,6 +11,11 @@ with [EMI](https://modrinth.com/mod/emi) or [JEI](https://modrinth.com/mod/jei).
 | **Ctrl+D** over an item or a favorite (rebindable: *Craft with the whole chain*) | Crafts it once, making the planks, sticks, plates… it needs on the way |
 | **Ctrl+click** on an item or a favorite | Same as Ctrl+D |
 | Hold **Shift** too | Crafts until you have a full stack |
+| **Shift+A** over an item or a recipe | Adds it to the crafting chain list (panel at the top of the screen) |
+| **Shift+C** | Crafts the whole list in order, shown step by step on the open crafting grid |
+| Right click on an entry of the list | Takes it out |
+
+Hovering the list shows what it makes, what is missing and what is left over, like the GTNH bookmark group.
 
 - **EMI favorites with a recipe** (favorite a recipe from the recipe screen) are crafted with that exact recipe, and
   your favorited recipes are used first for the intermediate items, like the recipes of a GTNH bookmark group.

@@ -92,4 +92,43 @@ public final class ChainGameTests {
         helper.setBlock(pos, Blocks.CHEST);
         return (ChestBlockEntity) helper.getBlockEntity(pos);
     }
+
+    /** The chain list: a preview spends nothing; a run crafts every entry in order and records each step. */
+    @GameTest(template = "qa_empty", batch = "chain", timeoutTicks = 20)
+    public static void chainListPreviewsThenCraftsInOrder(GameTestHelper helper) {
+        var player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        Inventory inventory = player.getInventory();
+        inventory.clearContent();
+        inventory.setItem(0, new ItemStack(Items.OAK_LOG, 3));
+        var list = List.of(new com.raishxn.craftingchain.server.ChainRun.Target(null, Items.CHEST),
+                new com.raishxn.craftingchain.server.ChainRun.Target(null, Items.STICK));
+        var preview = com.raishxn.craftingchain.server.ChainRun.run(player, list, true, List.of());
+        helper.assertTrue(!preview.crafted() && preview.missing().isEmpty(), "everything is at hand: " + preview);
+        helper.assertTrue(inventory.countItem(Items.OAK_LOG) == 3, "a preview spends nothing");
+        var run = com.raishxn.craftingchain.server.ChainRun.run(player, list, false, List.of());
+        helper.assertTrue(run.crafted(), "the chain was crafted");
+        helper.assertTrue(inventory.countItem(Items.CHEST) == 1 && inventory.countItem(Items.STICK) >= 4,
+                "a chest and sticks, got " + inventory.countItem(Items.CHEST) + " chests and " +
+                        inventory.countItem(Items.STICK) + " sticks");
+        helper.assertTrue(run.steps().size() >= 3, "planks, chest and sticks are steps: " + run.steps().size());
+        helper.assertTrue(run.steps().get(run.steps().size() - 1).result().is(Items.STICK),
+                "the steps follow the order of the list");
+        helper.succeed();
+    }
+
+    @GameTest(template = "qa_empty", batch = "chain", timeoutTicks = 20)
+    public static void chainListWithAMissingItemCraftsNothing(GameTestHelper helper) {
+        var player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        Inventory inventory = player.getInventory();
+        inventory.clearContent();
+        inventory.setItem(0, new ItemStack(Items.OAK_LOG, 2));
+        var list = List.of(new com.raishxn.craftingchain.server.ChainRun.Target(null, Items.STICK),
+                new com.raishxn.craftingchain.server.ChainRun.Target(null, Items.HOPPER));
+        var run = com.raishxn.craftingchain.server.ChainRun.run(player, list, false, List.of());
+        helper.assertTrue(!run.crafted(), "a list with something missing is not crafted");
+        helper.assertTrue(run.missing().stream().anyMatch(s -> s.is(Items.IRON_INGOT)), "iron is missing: " +
+                run.missing());
+        helper.assertTrue(inventory.countItem(Items.OAK_LOG) == 2, "nothing was spent");
+        helper.succeed();
+    }
 }
