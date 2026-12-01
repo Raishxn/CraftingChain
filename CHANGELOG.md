@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-01)
+
+- A crafted chain no longer replays its steps on the crafting grid. The items were already crafted, so the replay
+  looked like the chain was still working. As GTNH's NEI does when its autocraft ends, it now only plays a click.
+
 ## 0.2.0 (2026-11-30)
 
 - Crafting chain list, after the "Crafting Chain" bookmark group of GTNH's NEI: **Shift+A** over an item or a

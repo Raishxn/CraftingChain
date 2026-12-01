@@ -75,10 +75,10 @@ public final class ChainList {
         return ENTRIES.stream().map(t -> new ChainRun.Target(t.recipe(), t.item())).toList();
     }
 
-    /** The server's answer: a preview updates the tooltip, a crafted chain is shown on the grid. */
+    /** The server's answer: a preview updates the tooltip, a crafted chain plays the click. */
     public static void onReply(ChainRun.Report report) {
         if (report.crafted()) {
-            ChainOverlay.play(report.steps());
+            ChainOverlay.crafted();
             if (!ENTRIES.isEmpty()) requestPreview();
         } else {
             preview = report;

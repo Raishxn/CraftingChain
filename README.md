@@ -12,7 +12,7 @@ with [EMI](https://modrinth.com/mod/emi) or [JEI](https://modrinth.com/mod/jei).
 | **Ctrl+click** on an item or a favorite | Same as Ctrl+D |
 | Hold **Shift** too | Crafts until you have a full stack |
 | **Shift+A** over an item or a recipe | Adds it to the crafting chain list (panel at the top of the screen) |
-| **Shift+C** | Crafts the whole list in order, shown step by step on the open crafting grid |
+| **Shift+C** | Crafts the whole list in order at once; a click sounds when it is done |
 | Right click on an entry of the list | Takes it out |
 
 Hovering the list shows what it makes, what is missing and what is left over, like the GTNH bookmark group.
