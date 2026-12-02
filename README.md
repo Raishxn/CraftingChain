@@ -30,7 +30,8 @@ Hovering the list shows what it makes, what is missing and what is left over, li
 
 The client only says what to craft. The server plans the whole chain on a copy of the items, tries the recipes that
 make each missing input (favorites first, at most 8 levels deep and 20,000 recipe attempts, never a time limit), and
-changes the real containers only when the whole chain closes. Remainders (buckets, damaged GregTech tools) go back to
+starts only when the whole chain closes. It then crafts one step at a time on the open crafting grid (or a hidden
+one when no grid is open), so you can follow each step. Remainders (buckets, damaged GregTech tools) go back to
 the pool, so a tool can be used again in the next step.
 
 ## For mod authors: extra sources

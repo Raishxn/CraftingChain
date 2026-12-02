@@ -16,5 +16,8 @@
   "craftingchain.chain.remainders": "剩余物：",
   "craftingchain.chain.hint": "Shift+C 全部合成 · 右键移除条目",
   "craftingchain.message.chain_crafted": "已合成整条链（%s 步合成）。",
-  "craftingchain.message.chain_missing": "无法合成该链。缺少：%s。"
+  "craftingchain.message.chain_missing": "无法合成该链。缺少：%s。",
+  "craftingchain.message.progress": "合成链：第 %s / %s 步（%s）",
+  "craftingchain.message.interrupted": "合成链在 %s / %s 步后停止：所需物品已被移动。",
+  "craftingchain.message.busy": "合成链仍在进行中。"
 }

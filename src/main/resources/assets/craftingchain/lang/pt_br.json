@@ -16,5 +16,8 @@
   "craftingchain.chain.remainders": "Sobras:",
   "craftingchain.chain.hint": "Shift+C crafta tudo · clique direito tira um item",
   "craftingchain.message.chain_crafted": "Cadeia craftada (%s etapas de crafting).",
-  "craftingchain.message.chain_missing": "Não dá para craftar a cadeia. Faltando: %s."
+  "craftingchain.message.chain_missing": "Não dá para craftar a cadeia. Faltando: %s.",
+  "craftingchain.message.progress": "Cadeia de crafting: etapa %s de %s (%s)",
+  "craftingchain.message.interrupted": "Cadeia de crafting parou após %s de %s etapas: algo de que ela precisava foi movido.",
+  "craftingchain.message.busy": "Uma cadeia de crafting ainda está em andamento."
 }

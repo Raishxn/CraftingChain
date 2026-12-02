@@ -104,21 +104,5 @@ final class ChainPool {
         return made.stream().filter(s -> ItemStack.isSameItem(s, like)).mapToInt(ItemStack::getCount).sum();
     }
 
-    /** Applies the simulation to the real containers; returns what goes to the player. */
-    List<ItemStack> commit() {
-        for (int i = 0; i < counts.length; i++) {
-            Entry e = entries.get(i);
-            int used = e.original.getCount() - counts[i];
-            if (used <= 0) continue;
-            ItemStack taken = e.handler.extractItem(e.slot, used, false);
-            if (taken.getCount() != used) {
-                CraftingChain.LOGGER.warn("Expected to take {} from slot {} but got {}", used, e.slot, taken);
-            }
-        }
-        List<ItemStack> out = new ArrayList<>();
-        for (ItemStack s : made) if (!s.isEmpty()) out.add(s);
-        return out;
-    }
-
     private record Entry(IItemHandler handler, int slot, ItemStack original) {}
 }

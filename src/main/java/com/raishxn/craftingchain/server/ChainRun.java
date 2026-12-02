@@ -24,7 +24,8 @@ import java.util.Map;
 
 /**
  * The player's chain list, as in the GTNH bookmark group "Crafting Chain": every entry crafted once, in order, sharing
- * one pool, so a later entry can use what an earlier one made. A preview only reports; a run crafts all or nothing.
+ * one pool, so a later entry can use what an earlier one made. A preview only reports; a run starts only when the
+ * whole list closes, then crafts it step by step ({@link ChainJob}).
  */
 public final class ChainRun {
 
@@ -37,8 +38,14 @@ public final class ChainRun {
 
     private ChainRun() {}
 
+    /** The report, or null when a chain was started and its report is sent when it ends. */
     public static Report run(ServerPlayer player, List<Target> targets, boolean preview,
                              List<ResourceLocation> preferred) {
+        if (!preview && ChainJob.busy(player)) {
+            ChainCrafter.send(player, Component.translatable("craftingchain.message.busy")
+                    .withStyle(ChatFormatting.GOLD));
+            return null;
+        }
         var level = player.level();
         var manager = level.getRecipeManager();
         ChainCrafter.index(manager, level.registryAccess());
@@ -92,13 +99,18 @@ public final class ChainRun {
             }
             return new Report(false, stacks(results), missing, stacks(remainders), List.of());
         }
-        for (ItemStack stack : plan.pool.commit()) {
-            if (!player.getInventory().add(stack)) player.drop(stack, false);
-        }
-        player.containerMenu.broadcastChanges();
-        ChainCrafter.send(player, Component.translatable("craftingchain.message.chain_crafted", plan.steps)
-                .withStyle(ChatFormatting.GREEN));
-        return new Report(true, stacks(results), missing, stacks(remainders), List.copyOf(plan.recorded));
+        Report done = new Report(true, stacks(results), missing, stacks(remainders), List.copyOf(plan.recorded));
+        int steps = plan.steps;
+        // Crafted over the next ticks, the reply goes out when the last step is made; a fake player's is now.
+        boolean[] later = { false };
+        boolean now = ChainJob.start(player, done.steps(), () -> {
+            ChainCrafter.send(player, Component.translatable("craftingchain.message.chain_crafted", steps)
+                    .withStyle(ChatFormatting.GREEN));
+            if (later[0]) com.raishxn.craftingchain.network.ChainNetwork.reply(player, done);
+        });
+        if (now) return done;
+        later[0] = true;
+        return null;
     }
 
     private static CraftingRecipe recipe(net.minecraft.world.item.crafting.RecipeManager manager, Target target) {

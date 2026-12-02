@@ -73,6 +73,10 @@ public final class ChainCrafter {
      */
     public static void request(ServerPlayer player, ResourceLocation recipeId, Item target, int crafts,
                                List<ResourceLocation> preferred) {
+        if (ChainJob.busy(player)) {
+            send(player, Component.translatable("craftingchain.message.busy").withStyle(ChatFormatting.GOLD));
+            return;
+        }
         Level level = player.level();
         RecipeManager manager = level.getRecipeManager();
         index(manager, level.registryAccess());
@@ -134,18 +138,17 @@ public final class ChainCrafter {
             return;
         }
 
-        List<ItemStack> outputs = plan.pool.commit();
-        int made = outputs.stream().filter(s -> ItemStack.isSameItem(s, want)).mapToInt(ItemStack::getCount).sum();
-        for (ItemStack stack : outputs) {
-            if (!player.getInventory().add(stack)) player.drop(stack, false);
-        }
-        player.containerMenu.broadcastChanges();
-        com.raishxn.craftingchain.network.ChainNetwork.reply(player, new ChainRun.Report(true, List.of(), List.of(),
-                List.of(), List.copyOf(plan.recorded)));
-        MutableComponent message = Component.translatable("craftingchain.message.crafted", made,
-                want.getHoverName(), plan.steps).withStyle(ChatFormatting.GREEN);
-        lastResult = message.getString();
-        send(player, message);
+        int made = plan.pool.count(want);
+        int steps = plan.steps;
+        List<ChainStep> recorded = List.copyOf(plan.recorded);
+        ChainJob.start(player, recorded, () -> {
+            com.raishxn.craftingchain.network.ChainNetwork.reply(player, new ChainRun.Report(true, List.of(),
+                    List.of(), List.of(), recorded));
+            MutableComponent message = Component.translatable("craftingchain.message.crafted", made,
+                    want.getHoverName(), steps).withStyle(ChatFormatting.GREEN);
+            lastResult = message.getString();
+            send(player, message);
+        });
     }
 
     static void send(ServerPlayer player, Component message) {

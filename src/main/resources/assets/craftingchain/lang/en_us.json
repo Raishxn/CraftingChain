@@ -16,5 +16,8 @@
   "craftingchain.chain.remainders": "Remainders:",
   "craftingchain.chain.hint": "Shift+C crafts it all · right click takes an entry out",
   "craftingchain.message.chain_crafted": "Crafted the chain (%s crafting steps).",
-  "craftingchain.message.chain_missing": "Can't craft the chain. Missing: %s."
+  "craftingchain.message.chain_missing": "Can't craft the chain. Missing: %s.",
+  "craftingchain.message.progress": "Crafting chain: step %s of %s (%s)",
+  "craftingchain.message.interrupted": "Crafting chain stopped after %s of %s steps: something it needed was moved.",
+  "craftingchain.message.busy": "A crafting chain is still running."
 }

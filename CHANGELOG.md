@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (2026-12-01)
+
+- Chains are crafted step by step, like GTNH's NEI: the inputs of each step go into the open crafting grid (the
+  Crafting Station, a crafting table, or the 2x2 inventory grid when the step fits), the result shows for half a
+  second, then it is taken and the next step starts. The action bar counts the steps.
+- The chain still starts only when the whole plan closes. If something it needs is moved while it runs, it stops
+  there and keeps what it already crafted.
+- A new chain waits until the running one ends.
+
 ## 0.2.1 (2026-12-01)
 
 - A crafted chain no longer replays its steps on the crafting grid. The items were already crafted, so the replay

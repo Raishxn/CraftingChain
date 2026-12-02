@@ -81,7 +81,8 @@ public final class ChainNetwork {
             var player = context.get().getSender();
             context.get().enqueueWork(() -> {
                 if (player != null && !player.isSpectator()) {
-                    reply(player, ChainRun.run(player, message.targets(), message.preview(), message.preferred()));
+                    var report = ChainRun.run(player, message.targets(), message.preview(), message.preferred());
+                    if (report != null) reply(player, report);
                 }
             });
             context.get().setPacketHandled(true);

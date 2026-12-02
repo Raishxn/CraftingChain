@@ -83,7 +83,7 @@ final class ChainPlan {
         NonNullList<ItemStack> remaining = recipe.getRemainingItems(grid);
         List<ItemStack> shown = new ArrayList<>(9);
         for (int i = 0; i < 9; i++) shown.add(grid.getItem(i).copy());
-        recorded.add(new ChainStep(shown, out.copy()));
+        recorded.add(new ChainStep(recipe.getId(), shown, out.copy()));
         pool.made.add(out);
         for (ItemStack stack : remaining) if (!stack.isEmpty()) pool.made.add(stack);
         steps++;
