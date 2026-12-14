@@ -1,5 +1,7 @@
 # Crafting Chain
 
+**English** · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+
 Craft a recipe **and every intermediate crafting step** with one key, the way the crafting chain of
 [GTNH's NotEnoughItems](https://github.com/GTNewHorizons/NotEnoughItems) does. For Minecraft 1.20.1 (Forge 47),
 with [EMI](https://modrinth.com/mod/emi) or [JEI](https://modrinth.com/mod/jei).
@@ -19,7 +21,7 @@ Hovering the list shows what it makes, what is missing and what is left over, li
 
 - **EMI favorites with a recipe** (favorite a recipe from the recipe screen) are crafted with that exact recipe, and
   your favorited recipes are used first for the intermediate items, like the recipes of a GTNH bookmark group.
-- Items come from your inventory and from the containers that other mods register as sources. GTIACore registers the
+- Items come from your inventory and from the containers that other mods register as sources. TypeOmega Core registers the
   five sides of its Crafting Station while the station is open.
 - **Enchanted items are never used.**
 - When something is missing nothing is crafted, and the chat lists every missing base item ("Missing: 5× Iron Ingot,
